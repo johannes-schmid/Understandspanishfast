@@ -60,6 +60,7 @@ export const PRODUCTS = [
   },
   {
     id: 'readers-500',
+    hidden: true,
     level: 500,
     name: '10 short stories',
     tagline: 'Read and hear the first 500 words in real stories',
@@ -71,6 +72,7 @@ export const PRODUCTS = [
   },
   {
     id: 'readers-1500',
+    hidden: true,
     level: 1500,
     name: '10 longer stories',
     tagline: 'Read and hear the 1,500 words in real stories',
@@ -82,6 +84,9 @@ export const PRODUCTS = [
   },
 ]
 
+const VISIBLE = PRODUCTS.filter((p) => !p.hidden)
+const SHOW_LEVEL = new Set(VISIBLE.map((p) => p.level)).size > 1
+
 const TAG = { 500: '500 WORDS', 1500: '1,500 WORDS' }
 
 function Card({ p, H }) {
@@ -90,7 +95,7 @@ function Card({ p, H }) {
       <div className="sp-visual">
         {p.visual}
         {p.best && <span className="chip coral sp-flag">BEST VALUE</span>}
-        <span className={`chip sp-level-tag${p.level === 500 ? ' sp-l500' : ''}`}>{TAG[p.level]}</span>
+        {SHOW_LEVEL && <span className={`chip sp-level-tag${p.level === 500 ? ' sp-l500' : ''}`}>{TAG[p.level]}</span>}
       </div>
       <div className="sp-body">
         <H className="sp-name"><Link href={p.href} className="sp-link">{p.name}</Link></H>
@@ -116,7 +121,7 @@ function Card({ p, H }) {
 export default function ShopProducts({ headingLevel = 'h2' }) {
   return (
     <div className="sp-grid">
-      {PRODUCTS.map((p) => <Card key={p.id} p={p} H={headingLevel} />)}
+      {VISIBLE.map((p) => <Card key={p.id} p={p} H={headingLevel} />)}
     </div>
   )
 }
